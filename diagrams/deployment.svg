@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="780" viewBox="0 0 1600 780" role="img" aria-labelledby="deployment-title deployment-desc">
+  <title id="deployment-title">Repolish deployment</title>
+  <desc id="deployment-desc">Local deployment topology of harness processes, CLI and MCP servers, detached workers, filesystem stores and release artifacts.</desc>
+  <defs>
+    <radialGradient id="deployment-bg" cx="50%" cy="-8%" r="118%">
+      <stop offset="0%" stop-color="#2b2109"/>
+      <stop offset="34%" stop-color="#110e07"/>
+      <stop offset="72%" stop-color="#080807"/>
+      <stop offset="100%" stop-color="#040405"/>
+    </radialGradient>
+    <radialGradient id="deployment-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="deployment-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19150a"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="deployment-focal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8cf68"/>
+      <stop offset="55%" stop-color="#eab13a"/>
+      <stop offset="100%" stop-color="#c98f1e"/>
+    </linearGradient>
+    <linearGradient id="deployment-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f5f36" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f5c451" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6f5f36" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="deployment-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f5c451" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="deployment-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#f5c451" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="deployment-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="deployment-arrow" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#a39160"/>
+    </marker>
+    <marker id="deployment-arrow-gold" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#f5c451"/>
+    </marker>
+    <marker id="deployment-arrow-dim" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#6f5f36"/>
+    </marker>
+    <style>
+      .brand { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; letter-spacing:3.2px; fill:#a39160; }
+      .view-title { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:27px; font-weight:600; letter-spacing:-0.4px; fill:#fff1c2; }
+      .meta { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; letter-spacing:1.8px; fill:#6f5f36; }
+      .zone { fill:#f5c451; fill-opacity:0.018; stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .zone-label { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:600; letter-spacing:2.2px; fill:#a39160; }
+      .n { fill:#0e0d0a; stroke:#3b3018; stroke-width:1.15; }
+      .k { fill:#13110b; stroke:#6b5320; stroke-width:1.15; }
+      .e { fill:#08080a; stroke:#2a2316; stroke-width:1.1; }
+      .focal { fill:url(#deployment-focal); stroke:#ffdf8a; stroke-width:1.2; }
+      .ghost { fill:#050506; fill-opacity:0.35; stroke:#6f5f36; stroke-width:1; stroke-dasharray:5 5; }
+      .t { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; font-weight:600; fill:#fff1c2; }
+      .t2 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; font-weight:600; fill:#ffdf8a; }
+      .t3 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:11.5px; font-weight:600; fill:#e8d295; }
+      .tdark { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; font-weight:700; fill:#171205; }
+      .s { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:400; fill:#a39160; }
+      .mono { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:11px; font-weight:500; fill:#ffdf8a; }
+      .num { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:26px; font-weight:700; fill:#f5c451; }
+      .chip { fill:#15120a; stroke:#3d3117; stroke-width:1; }
+      .chip-gold { fill:#2a2009; stroke:#7d6226; stroke-width:1; }
+      .chip-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; fill:#d7bd7e; }
+      .chip-text-gold { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; fill:#ffdf8a; }
+      .tag { fill:#211a0a; stroke:#6f5822; stroke-width:1; }
+      .tag-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:8.5px; font-weight:600; letter-spacing:1.2px; fill:#f5c451;; }
+      .edge { fill:none; stroke:#a39160; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-gold { fill:none; stroke:#f5c451; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dim { fill:none; stroke:#6f5f36; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dash { stroke-dasharray:6 6; }
+      .elabel-bg { fill:#070707; stroke:#332a15; stroke-width:1; }
+      .elabel { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:500; letter-spacing:0.2px; fill:#c7ad6f; }
+      .divider { stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .life { stroke:#6f5f36; stroke-width:1.2; stroke-dasharray:4 5; }
+    </style>
+  </defs>
+  <rect width="1600" height="780" fill="url(#deployment-bg)"/>
+  <rect width="1600" height="780" fill="url(#deployment-grid)"/>
+  <rect width="1600" height="780" fill="url(#deployment-dots)" opacity="0.5"/>
+  <rect width="1600" height="780" fill="none" stroke="#f5c451" stroke-opacity="0.13" stroke-width="1"/>
+  <g>
+    <circle cx="66" cy="44" r="4.5" fill="#f5c451" filter="url(#deployment-soft)"/>
+    <text x="82" y="48" class="brand">REPOLISH</text>
+    <text x="64" y="86" class="view-title">Deployment</text>
+    <text x="1536" y="48" class="meta" text-anchor="end">SYSTEM VIEW 04 / 11</text>
+    <text x="1536" y="68" class="meta" text-anchor="end">v0.1.0</text>
+    <line x1="64" y1="104" x2="1536" y2="104" class="divider"/>
+  </g>
+  <g>
+    <rect x="60" y="122" width="420" height="208" rx="18" class="zone"/>
+    <circle cx="82" cy="145" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="149" class="zone-label">HARNESS PROCESS</text>
+  </g>
+  <rect x="90" y="160" width="360" height="84" rx="14" class="n"/>
+  <text x="270.0" y="190" class="t" text-anchor="middle">Harness</text>
+  <text x="270.0" y="208" class="s" text-anchor="middle">opencode · claude · codex</text>
+  <rect x="90" y="274" width="170" height="64" rx="14" class="ghost"/>
+  <text x="175.0" y="296" class="t" text-anchor="middle">Provider auth</text>
+  <text x="175.0" y="314" class="s" text-anchor="middle">credentials</text>
+  <rect x="280" y="274" width="170" height="64" rx="14" class="ghost"/>
+  <text x="365.0" y="296" class="t" text-anchor="middle">shell · git</text>
+  <text x="365.0" y="314" class="s" text-anchor="middle">child processes</text>
+  <path d="M 180 244 L 180 274" class="edge-dim" marker-end="url(#deployment-arrow-dim)" stroke-dasharray="6 6"/>
+  <rect x="162.5" y="250" width="35.1" height="20" rx="10" class="elabel-bg"/><text x="180.0" y="263.5" class="elabel" text-anchor="middle">auth</text>
+  <g>
+    <rect x="510" y="122" width="1030" height="208" rx="18" class="zone"/>
+    <circle cx="532" cy="145" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="544" y="149" class="zone-label">REPOLISH PROCESSES</text>
+  </g>
+  <rect x="540" y="156" width="290" height="70" rx="14" class="k"/>
+  <text x="685.0" y="180" class="t" text-anchor="middle">MCP bridge</text>
+  <text x="685.0" y="198" class="s" text-anchor="middle">repolish mcp</text>
+  <rect x="850" y="156" width="290" height="70" rx="14" class="k"/>
+  <text x="995.0" y="180" class="t" text-anchor="middle">Tool server</text>
+  <text x="995.0" y="198" class="s" text-anchor="middle">mcp-tools --session</text>
+  <rect x="1160" y="156" width="330" height="70" rx="14" class="k"/>
+  <text x="1325.0" y="180" class="t" text-anchor="middle">CLI</text>
+  <text x="1325.0" y="198" class="s" text-anchor="middle">oneshotzip · commands</text>
+  <rect x="540" y="270" width="445" height="68" rx="14" class="n"/>
+  <text x="762.5" y="294" class="t" text-anchor="middle">Workflow worker</text>
+  <text x="762.5" y="312" class="s" text-anchor="middle">workflow phases</text>
+  <rect x="1005" y="270" width="485" height="68" rx="14" class="n"/>
+  <text x="1247.5" y="294" class="t" text-anchor="middle">Compute worker</text>
+  <text x="1247.5" y="312" class="s" text-anchor="middle">compute sessions</text>
+  <path d="M 450 202 L 540 195" class="edge-gold" marker-end="url(#deployment-arrow-gold)"/>
+  <rect x="474.8" y="178" width="40.3" height="20" rx="10" class="elabel-bg"/><text x="495.0" y="191.5" class="elabel" text-anchor="middle">stdio</text>
+  <path d="M 450 166 L 450.0 148.0 Q 450 136 462.0 136.0 L 983.0 136.0 Q 995 136 995.0 148.0 L 995 156" class="edge" marker-end="url(#deployment-arrow)"/>
+  <rect x="739.8" y="126" width="40.3" height="20" rx="10" class="elabel-bg"/><text x="760.0" y="139.5" class="elabel" text-anchor="middle">stdio</text>
+  <path d="M 540 304 L 480 304" class="edge-gold" marker-end="url(#deployment-arrow-gold)"/>
+  <rect x="489.8" y="278" width="40.3" height="20" rx="10" class="elabel-bg"/><text x="510.0" y="291.5" class="elabel" text-anchor="middle">spawn</text>
+  <path d="M 1325 226 L 1325.0 236.0 Q 1325 248 1313.0 248.0 L 774.0 248.0 Q 762 248 762.0 260.0 L 762 270" class="edge" marker-end="url(#deployment-arrow-gold)"/>
+  <path d="M 1325 248 L 1252.0 248.0 Q 1240 248 1240.0 260.0 L 1240 270" class="edge" marker-end="url(#deployment-arrow-gold)"/>
+  <rect x="1029.8" y="238" width="40.3" height="20" rx="10" class="elabel-bg"/><text x="1050.0" y="251.5" class="elabel" text-anchor="middle">spawn</text>
+  <g>
+    <rect x="60" y="366" width="1480" height="350" rx="18" class="zone"/>
+    <circle cx="82" cy="389" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="393" class="zone-label">FILESYSTEM</text>
+  </g>
+  <rect x="90" y="410" width="280" height="100" rx="14" class="n"/>
+  <text x="230.0" y="440" class="t" text-anchor="middle">Project repo</text>
+  <text x="230.0" y="458" class="s" text-anchor="middle">canonical path</text>
+  <rect x="410" y="410" width="700" height="300" rx="14" class="k"/>
+  <text x="428" y="436" class="zone-label">REPOPOLISH_HOME</text>
+  <rect x="440" y="455" width="300" height="80" rx="14" class="k"/>
+  <text x="590.0" y="479" class="t" text-anchor="middle">repolish.db</text>
+  <text x="590.0" y="497" class="s" text-anchor="middle">SQLite WAL · 20 tables</text>
+  <rect x="770" y="455" width="310" height="80" rx="14" class="k"/>
+  <text x="925.0" y="479" class="t" text-anchor="middle">workspaces/ws-*</text>
+  <text x="925.0" y="497" class="s" text-anchor="middle">derived · baseline · diffs</text>
+  <rect x="440" y="560" width="300" height="80" rx="14" class="n"/>
+  <text x="590.0" y="584" class="t" text-anchor="middle">plugins/</text>
+  <text x="590.0" y="602" class="s" text-anchor="middle">project + global</text>
+  <rect x="770" y="560" width="310" height="80" rx="14" class="k"/>
+  <text x="925.0" y="584" class="t" text-anchor="middle">releases/</text>
+  <text x="925.0" y="602" class="s" text-anchor="middle">release.zip · SHA-256</text>
+  <path d="M 925 535 L 925 560" class="edge" marker-end="url(#deployment-arrow-gold)"/>
+  <rect x="1140" y="410" width="370" height="300" rx="14" class="k"/>
+  <text x="1158" y="436" class="zone-label">SCRATCH</text>
+  <rect x="1170" y="455" width="310" height="80" rx="14" class="k"/>
+  <text x="1325.0" y="479" class="t" text-anchor="middle">compute/&lt;session&gt;/phase-*</text>
+  <text x="1325.0" y="497" class="s" text-anchor="middle">harness cwd</text>
+  <rect x="1170" y="560" width="310" height="80" rx="14" class="n"/>
+  <text x="1325.0" y="584" class="t" text-anchor="middle">harness config</text>
+  <text x="1325.0" y="602" class="s" text-anchor="middle">mcp-tools · tools denied</text>
+  <path d="M 370 460 L 410 460" class="edge" marker-end="url(#deployment-arrow)"/>
+  <rect x="372.5" y="434" width="35.1" height="20" rx="10" class="elabel-bg"/><text x="390.0" y="447.5" class="elabel" text-anchor="middle">copy</text>
+  <path d="M 700 330 L 700 410" class="edge-gold" marker-end="url(#deployment-arrow-gold)"/>
+  <rect x="656.1" y="364" width="87.8" height="20" rx="10" class="elabel-bg"/><text x="700.0" y="377.5" class="elabel" text-anchor="middle">SQLite · files</text>
+  <path d="M 1300 330 L 1300 410" class="edge" marker-end="url(#deployment-arrow)"/>
+  <rect x="1277.2" y="364" width="45.6" height="20" rx="10" class="elabel-bg"/><text x="1300.0" y="377.5" class="elabel" text-anchor="middle">config</text>
+  <path d="M 270 330 L 270.0 378.0 Q 270 390 282.0 390.0 L 1313.0 390.0 Q 1325 390 1325.0 402.0 L 1325 410" class="edge-dim" marker-end="url(#deployment-arrow-dim)" stroke-dasharray="6 6"/>
+  <rect x="885.1" y="380" width="29.8" height="20" rx="10" class="elabel-bg"/><text x="900.0" y="393.5" class="elabel" text-anchor="middle">cwd</text>
+</svg>

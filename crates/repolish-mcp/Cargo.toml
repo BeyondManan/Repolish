@@ -1,0 +1,17 @@
+[package]
+name = "repolish-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "MCP stdio protocol adapter for repolish"
+
+[dependencies]
+repolish-core = { path = "../repolish-core" }
+repolish-scoring = { path = "../repolish-scoring" }
+repolish-harness = { path = "../repolish-harness" }
+repolish-runtime = { path = "../repolish-runtime" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[dev-dependencies]
+tempfile = "3.27.0"

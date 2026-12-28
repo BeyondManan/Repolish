@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1080" viewBox="0 0 1700 1080" role="img" aria-labelledby="data-flow-title data-flow-desc">
+  <title id="data-flow-title">Repolish data flow</title>
+  <desc id="data-flow-desc">Flow of repository data through derived workspace, baseline snapshot, runtime execution, SQLite evidence, analysis kernels and release archive.</desc>
+  <defs>
+    <radialGradient id="data-flow-bg" cx="50%" cy="-8%" r="118%">
+      <stop offset="0%" stop-color="#2b2109"/>
+      <stop offset="34%" stop-color="#110e07"/>
+      <stop offset="72%" stop-color="#080807"/>
+      <stop offset="100%" stop-color="#040405"/>
+    </radialGradient>
+    <radialGradient id="data-flow-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="data-flow-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19150a"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="data-flow-focal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8cf68"/>
+      <stop offset="55%" stop-color="#eab13a"/>
+      <stop offset="100%" stop-color="#c98f1e"/>
+    </linearGradient>
+    <linearGradient id="data-flow-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f5f36" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f5c451" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6f5f36" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="data-flow-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f5c451" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="data-flow-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#f5c451" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="data-flow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="data-flow-arrow" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#a39160"/>
+    </marker>
+    <marker id="data-flow-arrow-gold" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#f5c451"/>
+    </marker>
+    <marker id="data-flow-arrow-dim" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#6f5f36"/>
+    </marker>
+    <style>
+      .brand { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; letter-spacing:3.2px; fill:#a39160; }
+      .view-title { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:27px; font-weight:600; letter-spacing:-0.4px; fill:#fff1c2; }
+      .meta { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; letter-spacing:1.8px; fill:#6f5f36; }
+      .zone { fill:#f5c451; fill-opacity:0.018; stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .zone-label { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:600; letter-spacing:2.2px; fill:#a39160; }
+      .n { fill:#0e0d0a; stroke:#3b3018; stroke-width:1.15; }
+      .k { fill:#13110b; stroke:#6b5320; stroke-width:1.15; }
+      .e { fill:#08080a; stroke:#2a2316; stroke-width:1.1; }
+      .focal { fill:url(#data-flow-focal); stroke:#ffdf8a; stroke-width:1.2; }
+      .ghost { fill:#050506; fill-opacity:0.35; stroke:#6f5f36; stroke-width:1; stroke-dasharray:5 5; }
+      .t { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; font-weight:600; fill:#fff1c2; }
+      .t2 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; font-weight:600; fill:#ffdf8a; }
+      .t3 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:11.5px; font-weight:600; fill:#e8d295; }
+      .tdark { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; font-weight:700; fill:#171205; }
+      .s { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:400; fill:#a39160; }
+      .mono { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:11px; font-weight:500; fill:#ffdf8a; }
+      .num { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:26px; font-weight:700; fill:#f5c451; }
+      .chip { fill:#15120a; stroke:#3d3117; stroke-width:1; }
+      .chip-gold { fill:#2a2009; stroke:#7d6226; stroke-width:1; }
+      .chip-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; fill:#d7bd7e; }
+      .chip-text-gold { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; fill:#ffdf8a; }
+      .tag { fill:#211a0a; stroke:#6f5822; stroke-width:1; }
+      .tag-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:8.5px; font-weight:600; letter-spacing:1.2px; fill:#f5c451;; }
+      .edge { fill:none; stroke:#a39160; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-gold { fill:none; stroke:#f5c451; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dim { fill:none; stroke:#6f5f36; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dash { stroke-dasharray:6 6; }
+      .elabel-bg { fill:#070707; stroke:#332a15; stroke-width:1; }
+      .elabel { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:500; letter-spacing:0.2px; fill:#c7ad6f; }
+      .divider { stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .life { stroke:#6f5f36; stroke-width:1.2; stroke-dasharray:4 5; }
+    </style>
+  </defs>
+  <rect width="1700" height="1080" fill="url(#data-flow-bg)"/>
+  <rect width="1700" height="1080" fill="url(#data-flow-grid)"/>
+  <rect width="1700" height="1080" fill="url(#data-flow-dots)" opacity="0.5"/>
+  <rect width="1700" height="1080" fill="none" stroke="#f5c451" stroke-opacity="0.13" stroke-width="1"/>
+  <g>
+    <circle cx="66" cy="44" r="4.5" fill="#f5c451" filter="url(#data-flow-soft)"/>
+    <text x="82" y="48" class="brand">REPOLISH</text>
+    <text x="64" y="86" class="view-title">Data flow</text>
+    <text x="1636" y="48" class="meta" text-anchor="end">SYSTEM VIEW 08 / 11</text>
+    <text x="1636" y="68" class="meta" text-anchor="end">v0.1.0</text>
+    <line x1="64" y1="104" x2="1636" y2="104" class="divider"/>
+  </g>
+  <g>
+    <rect x="60" y="122" width="1580" height="140" rx="18" class="zone"/>
+    <circle cx="82" cy="145" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="149" class="zone-label">ACQUIRE</text>
+  </g>
+  <rect x="90" y="158" width="240" height="78" rx="14" class="n"/>
+  <text x="210.0" y="182" class="t" text-anchor="middle">Project repo</text>
+  <text x="210.0" y="200" class="s" text-anchor="middle">canonical path</text>
+  <rect x="420" y="158" width="300" height="78" rx="14" class="k"/>
+  <text x="570.0" y="182" class="t" text-anchor="middle">Derived workspace</text>
+  <text x="570.0" y="200" class="s" text-anchor="middle">ws-* · .repolish</text>
+  <path d="M 330 197 L 420 197" class="edge-gold" marker-end="url(#data-flow-arrow-gold)"/>
+  <rect x="357.6" y="175" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="375.0" y="188.5" class="elabel" text-anchor="middle">copy</text>
+  <rect x="820" y="150" width="680" height="98" rx="14" class="k"/>
+  <text x="836" y="170" class="t3">copy rules</text>
+  <rect x="836.0" y="180" width="210.66666666666666" height="20" rx="10.0" class="chip"/>
+  <text x="941.3333333333334" y="193.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">10 dirs ignored</text>
+
+  <rect x="1054.6666666666667" y="180" width="210.66666666666666" height="20" rx="10.0" class="chip"/>
+  <text x="1160.0" y="193.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">secrets quarantined</text>
+
+  <rect x="1273.3333333333333" y="180" width="210.66666666666666" height="20" rx="10.0" class="chip"/>
+  <text x="1378.6666666666665" y="193.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">&gt; 64 MB skipped</text>
+
+  <rect x="836.0" y="206" width="210.66666666666666" height="20" rx="10.0" class="chip"/>
+  <text x="941.3333333333334" y="219.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">symlinks skipped</text>
+
+  <rect x="1054.6666666666667" y="206" width="210.66666666666666" height="20" rx="10.0" class="chip"/>
+  <text x="1160.0" y="219.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">binary kept</text>
+
+  <rect x="1273.3333333333333" y="206" width="210.66666666666666" height="20" rx="10.0" class="chip"/>
+  <text x="1378.6666666666665" y="219.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">safe paths only</text>
+
+  <g>
+    <rect x="60" y="280" width="1580" height="140" rx="18" class="zone"/>
+    <circle cx="82" cy="303" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="307" class="zone-label">BASELINE</text>
+  </g>
+  <rect x="420" y="315" width="300" height="78" rx="14" class="n"/>
+  <text x="570.0" y="339" class="t" text-anchor="middle">workspace</text>
+  <text x="570.0" y="357" class="s" text-anchor="middle">current files</text>
+  <rect x="820" y="315" width="330" height="78" rx="14" class="k"/>
+  <text x="985.0" y="339" class="t" text-anchor="middle">baseline_files</text>
+  <text x="985.0" y="357" class="s" text-anchor="middle">path · sha256 · flags</text>
+  <rect x="1230" y="315" width="300" height="78" rx="14" class="k"/>
+  <text x="1380.0" y="339" class="t" text-anchor="middle">blobs</text>
+  <text x="1380.0" y="357" class="s" text-anchor="middle">sha256 · content ≤ 2 MB</text>
+  <path d="M 570 236 L 570 315" class="edge-gold" marker-end="url(#data-flow-arrow-gold)"/>
+  <rect x="539.6" y="266" width="60.9" height="20" rx="10" class="elabel-bg"/><text x="570.0" y="279.5" class="elabel" text-anchor="middle">workspace</text>
+  <path d="M 720 354 L 820 354" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="742.2" y="332" width="55.7" height="20" rx="10" class="elabel-bg"/><text x="770.0" y="345.5" class="elabel" text-anchor="middle">snapshot</text>
+  <path d="M 1150 354 L 1230 354" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="1167.4" y="332" width="45.2" height="20" rx="10" class="elabel-bg"/><text x="1190.0" y="345.5" class="elabel" text-anchor="middle">sha256</text>
+  <g>
+    <rect x="60" y="440" width="1580" height="180" rx="18" class="zone"/>
+    <circle cx="82" cy="463" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="467" class="zone-label">EXECUTE · SYNC</text>
+  </g>
+  <rect x="90" y="478" width="220" height="80" rx="14" class="n"/>
+  <text x="200.0" y="502" class="t" text-anchor="middle">Harness</text>
+  <text x="200.0" y="520" class="s" text-anchor="middle">MCP tools</text>
+  <rect x="350" y="478" width="250" height="80" rx="14" class="k"/>
+  <text x="475.0" y="502" class="t" text-anchor="middle">Runtime</text>
+  <text x="475.0" y="520" class="s" text-anchor="middle">root access</text>
+  <rect x="640" y="478" width="260" height="80" rx="14" class="k"/>
+  <text x="770.0" y="502" class="t" text-anchor="middle">Workspace</text>
+  <text x="770.0" y="520" class="s" text-anchor="middle">files · shell</text>
+  <rect x="940" y="478" width="230" height="80" rx="14" class="k"/>
+  <text x="1055.0" y="502" class="t" text-anchor="middle">changes</text>
+  <text x="1055.0" y="520" class="s" text-anchor="middle">diff · +/- · flags</text>
+  <rect x="1220" y="474" width="360" height="124" rx="14" class="k"/>
+  <text x="1236" y="496" class="t3">SQLite</text>
+  <rect x="1236.0" y="506" width="160.0" height="20" rx="10.0" class="chip"/>
+  <text x="1316.0" y="519.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">tool_calls</text>
+
+  <rect x="1404.0" y="506" width="160.0" height="20" rx="10.0" class="chip"/>
+  <text x="1484.0" y="519.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">events</text>
+
+  <rect x="1236.0" y="532" width="160.0" height="20" rx="10.0" class="chip"/>
+  <text x="1316.0" y="545.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">notes</text>
+
+  <rect x="1404.0" y="532" width="160.0" height="20" rx="10.0" class="chip"/>
+  <text x="1484.0" y="545.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">changes</text>
+
+  <rect x="1236.0" y="558" width="160.0" height="20" rx="10.0" class="chip"/>
+  <text x="1316.0" y="571.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">verification_runs</text>
+
+  <rect x="1404.0" y="558" width="160.0" height="20" rx="10.0" class="chip"/>
+  <text x="1484.0" y="571.6" class="chip-text" text-anchor="middle" style="font-size:8.5px">live_state</text>
+
+  <path d="M 310 518 L 350 518" class="edge-gold" marker-end="url(#data-flow-arrow-gold)"/>
+  <rect x="315.2" y="496" width="29.6" height="20" rx="10" class="elabel-bg"/><text x="330.0" y="509.5" class="elabel" text-anchor="middle">MCP</text>
+  <path d="M 600 518 L 640 518" class="edge-gold" marker-end="url(#data-flow-arrow-gold)"/>
+  <rect x="602.6" y="496" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="620.0" y="509.5" class="elabel" text-anchor="middle">exec</text>
+  <path d="M 900 518 L 940 518" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="902.6" y="496" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="920.0" y="509.5" class="elabel" text-anchor="middle">sync</text>
+  <path d="M 1170 518 L 1220 518" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="1177.6" y="496" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="1195.0" y="509.5" class="elabel" text-anchor="middle">rows</text>
+  <g>
+    <rect x="60" y="640" width="1580" height="220" rx="18" class="zone"/>
+    <circle cx="82" cy="663" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="667" class="zone-label">ANALYZE</text>
+  </g>
+  <rect x="90" y="685" width="220" height="78" rx="14" class="n"/>
+  <text x="200.0" y="709" class="t" text-anchor="middle">Workspace</text>
+  <text x="200.0" y="727" class="s" text-anchor="middle">files</text>
+  <rect x="90" y="780" width="220" height="78" rx="14" class="n"/>
+  <text x="200.0" y="804" class="t" text-anchor="middle">SQLite</text>
+  <text x="200.0" y="822" class="s" text-anchor="middle">evidence</text>
+  <rect x="360" y="688" width="620" height="150" rx="14" class="k"/>
+  <text x="376" y="710" class="t3">kernels</text>
+  <rect x="376.0" y="720" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="470.6666666666667" y="734.1" class="chip-text" text-anchor="middle" style="font-size:9px">audit</text>
+
+  <rect x="575.3333333333334" y="720" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="670.0" y="734.1" class="chip-text" text-anchor="middle" style="font-size:9px">graph</text>
+
+  <rect x="774.6666666666667" y="720" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="869.3333333333334" y="734.1" class="chip-text" text-anchor="middle" style="font-size:9px">diagram</text>
+
+  <rect x="376.0" y="748" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="470.6666666666667" y="762.1" class="chip-text" text-anchor="middle" style="font-size:9px">integrity</text>
+
+  <rect x="575.3333333333334" y="748" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="670.0" y="762.1" class="chip-text" text-anchor="middle" style="font-size:9px">security</text>
+
+  <rect x="774.6666666666667" y="748" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="869.3333333333334" y="762.1" class="chip-text" text-anchor="middle" style="font-size:9px">verify</text>
+
+  <rect x="376.0" y="776" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="470.6666666666667" y="790.1" class="chip-text" text-anchor="middle" style="font-size:9px">refactor</text>
+
+  <rect x="575.3333333333334" y="776" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="670.0" y="790.1" class="chip-text" text-anchor="middle" style="font-size:9px">scoring</text>
+
+  <rect x="774.6666666666667" y="776" width="189.33333333333334" height="21" rx="10.5" class="chip"/>
+  <text x="869.3333333333334" y="790.1" class="chip-text" text-anchor="middle" style="font-size:9px">perf</text>
+
+  <rect x="1030" y="688" width="550" height="150" rx="14" class="k"/>
+  <text x="1046" y="710" class="t3">outputs</text>
+  <rect x="1046.0" y="720" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1173.0" y="733.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">docs/REPO_AUDIT.md</text>
+
+  <rect x="1310.0" y="720" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1437.0" y="733.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">docs/repolish-audit.json</text>
+
+  <rect x="1046.0" y="746" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1173.0" y="759.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">diagrams/*.svg</text>
+
+  <rect x="1310.0" y="746" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1437.0" y="759.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">diagrams/*.html</text>
+
+  <rect x="1046.0" y="772" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1173.0" y="785.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">.repolish/graph.json</text>
+
+  <rect x="1310.0" y="772" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1437.0" y="785.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">score_runs</text>
+
+  <rect x="1046.0" y="798" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1173.0" y="811.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">security findings</text>
+
+  <rect x="1310.0" y="798" width="254.0" height="20" rx="10.0" class="chip"/>
+  <text x="1437.0" y="811.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">verification_runs</text>
+
+  <path d="M 310 724 L 360 724" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="317.6" y="702" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="335.0" y="715.5" class="elabel" text-anchor="middle">read</text>
+  <path d="M 310 819 L 360 819" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="315.0" y="797" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="335.0" y="810.5" class="elabel" text-anchor="middle">score</text>
+  <path d="M 980 762 L 1030 762" class="edge-gold" marker-end="url(#data-flow-arrow-gold)"/>
+  <rect x="985.0" y="740" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="1005.0" y="753.5" class="elabel" text-anchor="middle">write</text>
+  <g>
+    <rect x="60" y="880" width="1580" height="150" rx="18" class="zone"/>
+    <circle cx="82" cy="903" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="907" class="zone-label">RELEASE</text>
+  </g>
+  <rect x="90" y="918" width="220" height="78" rx="14" class="n"/>
+  <text x="200.0" y="942" class="t" text-anchor="middle">Workspace</text>
+  <text x="200.0" y="960" class="s" text-anchor="middle">filtered files</text>
+  <rect x="360" y="918" width="280" height="78" rx="14" class="k"/>
+  <text x="500.0" y="942" class="t" text-anchor="middle">release builder</text>
+  <text x="500.0" y="960" class="s" text-anchor="middle">filter · redact · zip</text>
+  <rect x="690" y="918" width="260" height="78" rx="14" class="k"/>
+  <text x="820.0" y="942" class="t" text-anchor="middle">release.zip</text>
+  <text x="820.0" y="960" class="s" text-anchor="middle">source · docs · diagrams</text>
+  <rect x="1000" y="918" width="260" height="78" rx="14" class="k"/>
+  <text x="1130.0" y="942" class="t" text-anchor="middle">SHA-256</text>
+  <text x="1130.0" y="960" class="s" text-anchor="middle">size · file count</text>
+  <rect x="1310" y="918" width="270" height="78" rx="14" class="k"/>
+  <text x="1445.0" y="942" class="t" text-anchor="middle">artifacts</text>
+  <text x="1445.0" y="960" class="s" text-anchor="middle">SQLite artifact</text>
+  <path d="M 310 957 L 360 957" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="309.8" y="935" width="50.5" height="20" rx="10" class="elabel-bg"/><text x="335.0" y="948.5" class="elabel" text-anchor="middle">collect</text>
+  <path d="M 640 957 L 690 957" class="edge-gold" marker-end="url(#data-flow-arrow-gold)"/>
+  <rect x="650.2" y="935" width="29.6" height="20" rx="10" class="elabel-bg"/><text x="665.0" y="948.5" class="elabel" text-anchor="middle">zip</text>
+  <path d="M 950 957 L 1000 957" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="952.4" y="935" width="45.2" height="20" rx="10" class="elabel-bg"/><text x="975.0" y="948.5" class="elabel" text-anchor="middle">digest</text>
+  <path d="M 1260 957 L 1310 957" class="edge" marker-end="url(#data-flow-arrow)"/>
+  <rect x="1265.0" y="935" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="1285.0" y="948.5" class="elabel" text-anchor="middle">store</text>
+  <rect x="90" y="1004" width="164" height="18" rx="9.0" class="chip"/>
+  <text x="172.0" y="1016.6" class="chip-text" text-anchor="middle" style="font-size:8px">4 markdown</text>
+  <rect x="266" y="1004" width="164" height="18" rx="9.0" class="chip"/>
+  <text x="348.0" y="1016.6" class="chip-text" text-anchor="middle" style="font-size:8px">.github ×3</text>
+  <rect x="442" y="1004" width="164" height="18" rx="9.0" class="chip"/>
+  <text x="524.0" y="1016.6" class="chip-text" text-anchor="middle" style="font-size:8px">diagrams/*</text>
+  <rect x="618" y="1004" width="164" height="18" rx="9.0" class="chip"/>
+  <text x="700.0" y="1016.6" class="chip-text" text-anchor="middle" style="font-size:8px">no secrets</text>
+  <rect x="794" y="1004" width="164" height="18" rx="9.0" class="chip"/>
+  <text x="876.0" y="1016.6" class="chip-text" text-anchor="middle" style="font-size:8px">no docs/</text>
+</svg>

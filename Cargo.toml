@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/repolish-core",
+    "crates/repolish-scoring",
+    "crates/repolish-runtime",
+    "crates/repolish-harness",
+    "crates/repolish-mcp",
+    "crates/repolish-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"

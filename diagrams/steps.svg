@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="780" viewBox="0 0 1750 780" role="img" aria-labelledby="steps-title steps-desc">
+  <title id="steps-title">Repolish workflow stages</title>
+  <desc id="steps-desc">The nine durable workflow stages from analysis to release, with optional diagram and audit stages, gates, artifacts and checkpoint persistence.</desc>
+  <defs>
+    <radialGradient id="steps-bg" cx="50%" cy="-8%" r="118%">
+      <stop offset="0%" stop-color="#2b2109"/>
+      <stop offset="34%" stop-color="#110e07"/>
+      <stop offset="72%" stop-color="#080807"/>
+      <stop offset="100%" stop-color="#040405"/>
+    </radialGradient>
+    <radialGradient id="steps-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steps-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19150a"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="steps-focal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8cf68"/>
+      <stop offset="55%" stop-color="#eab13a"/>
+      <stop offset="100%" stop-color="#c98f1e"/>
+    </linearGradient>
+    <linearGradient id="steps-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f5f36" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f5c451" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6f5f36" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="steps-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f5c451" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="steps-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#f5c451" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="steps-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="steps-arrow" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#a39160"/>
+    </marker>
+    <marker id="steps-arrow-gold" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#f5c451"/>
+    </marker>
+    <marker id="steps-arrow-dim" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#6f5f36"/>
+    </marker>
+    <style>
+      .brand { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; letter-spacing:3.2px; fill:#a39160; }
+      .view-title { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:27px; font-weight:600; letter-spacing:-0.4px; fill:#fff1c2; }
+      .meta { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; letter-spacing:1.8px; fill:#6f5f36; }
+      .zone { fill:#f5c451; fill-opacity:0.018; stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .zone-label { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:600; letter-spacing:2.2px; fill:#a39160; }
+      .n { fill:#0e0d0a; stroke:#3b3018; stroke-width:1.15; }
+      .k { fill:#13110b; stroke:#6b5320; stroke-width:1.15; }
+      .e { fill:#08080a; stroke:#2a2316; stroke-width:1.1; }
+      .focal { fill:url(#steps-focal); stroke:#ffdf8a; stroke-width:1.2; }
+      .ghost { fill:#050506; fill-opacity:0.35; stroke:#6f5f36; stroke-width:1; stroke-dasharray:5 5; }
+      .t { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; font-weight:600; fill:#fff1c2; }
+      .t2 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; font-weight:600; fill:#ffdf8a; }
+      .t3 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:11.5px; font-weight:600; fill:#e8d295; }
+      .tdark { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; font-weight:700; fill:#171205; }
+      .s { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:400; fill:#a39160; }
+      .mono { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:11px; font-weight:500; fill:#ffdf8a; }
+      .num { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:26px; font-weight:700; fill:#f5c451; }
+      .chip { fill:#15120a; stroke:#3d3117; stroke-width:1; }
+      .chip-gold { fill:#2a2009; stroke:#7d6226; stroke-width:1; }
+      .chip-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; fill:#d7bd7e; }
+      .chip-text-gold { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; fill:#ffdf8a; }
+      .tag { fill:#211a0a; stroke:#6f5822; stroke-width:1; }
+      .tag-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:8.5px; font-weight:600; letter-spacing:1.2px; fill:#f5c451;; }
+      .edge { fill:none; stroke:#a39160; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-gold { fill:none; stroke:#f5c451; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dim { fill:none; stroke:#6f5f36; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dash { stroke-dasharray:6 6; }
+      .elabel-bg { fill:#070707; stroke:#332a15; stroke-width:1; }
+      .elabel { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:500; letter-spacing:0.2px; fill:#c7ad6f; }
+      .divider { stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .life { stroke:#6f5f36; stroke-width:1.2; stroke-dasharray:4 5; }
+    </style>
+  </defs>
+  <rect width="1750" height="780" fill="url(#steps-bg)"/>
+  <rect width="1750" height="780" fill="url(#steps-grid)"/>
+  <rect width="1750" height="780" fill="url(#steps-dots)" opacity="0.5"/>
+  <rect width="1750" height="780" fill="none" stroke="#f5c451" stroke-opacity="0.13" stroke-width="1"/>
+  <g>
+    <circle cx="66" cy="44" r="4.5" fill="#f5c451" filter="url(#steps-soft)"/>
+    <text x="82" y="48" class="brand">REPOLISH</text>
+    <text x="64" y="86" class="view-title">Workflow stages</text>
+    <text x="1686" y="48" class="meta" text-anchor="end">SYSTEM VIEW 11 / 11</text>
+    <text x="1686" y="68" class="meta" text-anchor="end">v0.1.0</text>
+    <line x1="64" y1="104" x2="1686" y2="104" class="divider"/>
+  </g>
+  <rect x="76.0" y="286" width="165.11111111111111" height="215" rx="14" class="n"/>
+  <text x="90.0" y="320" class="num" text-anchor="start">01</text>
+  <text x="90.0" y="348" class="t3" text-anchor="start" style="font-size:13.5px">analyze</text>
+  <rect x="173.11111111111111" y="300" width="56.0" height="17" rx="8.5" class="tag"/>
+  <text x="201.11111111111111" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">HARNESS</text>
+  <rect x="88.0" y="370" width="40.04" height="20" rx="10.0" class="chip"/>
+  <text x="108.02" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">notes</text>
+  <circle cx="158.55555555555554" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5"/>
+  <text x="158.55555555555554" y="226" class="mono" text-anchor="middle">01</text>
+  <line x1="158.55555555555554" y1="239" x2="158.55555555555554" y2="286" class="edge-dim"/>
+  <rect x="255.11111111111111" y="286" width="165.11111111111111" height="215" rx="14" class="n"/>
+  <text x="269.1111111111111" y="320" class="num" text-anchor="start">02</text>
+  <text x="269.1111111111111" y="348" class="t3" text-anchor="start" style="font-size:13.5px">plan</text>
+  <rect x="352.22222222222223" y="300" width="56.0" height="17" rx="8.5" class="tag"/>
+  <text x="380.22222222222223" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">HARNESS</text>
+  <rect x="267.1111111111111" y="370" width="34.832" height="20" rx="10.0" class="chip"/>
+  <text x="284.5271111111111" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">plan</text>
+  <rect x="305.9431111111111" y="370" width="40.04" height="20" rx="10.0" class="chip"/>
+  <text x="325.96311111111106" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">files</text>
+  <circle cx="337.6666666666667" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5"/>
+  <text x="337.6666666666667" y="226" class="mono" text-anchor="middle">02</text>
+  <line x1="337.6666666666667" y1="239" x2="337.6666666666667" y2="286" class="edge-dim"/>
+  <rect x="434.22222222222223" y="286" width="165.11111111111111" height="215" rx="14" class="n"/>
+  <text x="448.22222222222223" y="320" class="num" text-anchor="start">03</text>
+  <text x="448.22222222222223" y="348" class="t3" text-anchor="start" style="font-size:13.5px">implement</text>
+  <rect x="531.3333333333334" y="300" width="56.0" height="17" rx="8.5" class="tag"/>
+  <text x="559.3333333333334" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">HARNESS</text>
+  <rect x="446.22222222222223" y="370" width="50.456" height="20" rx="10.0" class="chip"/>
+  <text x="471.45022222222224" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">changes</text>
+  <circle cx="516.7777777777778" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5"/>
+  <text x="516.7777777777778" y="226" class="mono" text-anchor="middle">03</text>
+  <line x1="516.7777777777778" y1="239" x2="516.7777777777778" y2="286" class="edge-dim"/>
+  <rect x="613.3333333333334" y="286" width="165.11111111111111" height="215" rx="14" class="n"/>
+  <text x="627.3333333333334" y="320" class="num" text-anchor="start">04</text>
+  <text x="627.3333333333334" y="348" class="t3" text-anchor="start" style="font-size:13.5px">verify</text>
+  <rect x="710.4444444444445" y="300" width="56.0" height="17" rx="8.5" class="tag"/>
+  <text x="738.4444444444445" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">HARNESS</text>
+  <rect x="625.3333333333334" y="370" width="102.536" height="20" rx="10.0" class="chip"/>
+  <text x="676.6013333333334" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">verification_runs</text>
+  <rect x="625.3333333333334" y="395" width="45.248000000000005" height="20" rx="10.0" class="chip"/>
+  <text x="647.9573333333334" y="408.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">exit 0</text>
+  <path d="M 695.8888888888889 140 L 708.8888888888889 162 L 695.8888888888889 184 L 682.8888888888889 162 Z" fill="#2a2009" stroke="#f5c451" stroke-width="1.2"/>
+  <circle cx="695.8888888888889" cy="162" r="3.2" fill="#f5c451"/>
+  <line x1="695.8888888888889" y1="184" x2="695.8888888888889" y2="206" class="edge-dim"/>
+  <circle cx="695.8888888888889" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5"/>
+  <text x="695.8888888888889" y="226" class="mono" text-anchor="middle">04</text>
+  <line x1="695.8888888888889" y1="239" x2="695.8888888888889" y2="286" class="edge-dim"/>
+  <rect x="792.4444444444445" y="286" width="165.11111111111111" height="215" rx="14" class="n"/>
+  <text x="806.4444444444445" y="320" class="num" text-anchor="start">05</text>
+  <text x="806.4444444444445" y="348" class="t3" text-anchor="start" style="font-size:13.5px">document</text>
+  <rect x="889.5555555555555" y="300" width="56.0" height="17" rx="8.5" class="tag"/>
+  <text x="917.5555555555555" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">HARNESS</text>
+  <rect x="804.4444444444445" y="370" width="45.248000000000005" height="20" rx="10.0" class="chip"/>
+  <text x="827.0684444444445" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">README</text>
+  <rect x="853.6924444444445" y="370" width="55.664" height="20" rx="10.0" class="chip"/>
+  <text x="881.5244444444445" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">SECURITY</text>
+  <rect x="804.4444444444445" y="395" width="76.49600000000001" height="20" rx="10.0" class="chip"/>
+  <text x="842.6924444444445" y="408.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">CONTRIBUTING</text>
+  <rect x="804.4444444444445" y="420" width="92.12" height="20" rx="10.0" class="chip"/>
+  <text x="850.5044444444445" y="433.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">CODE_OF_CONDUCT</text>
+  <path d="M 875.0 140 L 888.0 162 L 875.0 184 L 862.0 162 Z" fill="#2a2009" stroke="#f5c451" stroke-width="1.2"/>
+  <circle cx="875.0" cy="162" r="3.2" fill="#f5c451"/>
+  <line x1="875.0" y1="184" x2="875.0" y2="206" class="edge-dim"/>
+  <circle cx="875.0" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5"/>
+  <text x="875.0" y="226" class="mono" text-anchor="middle">05</text>
+  <line x1="875.0" y1="239" x2="875.0" y2="286" class="edge-dim"/>
+  <rect x="971.5555555555555" y="286" width="165.11111111111111" height="215" rx="14" class="ghost"/>
+  <text x="985.5555555555555" y="320" class="num" text-anchor="start">06</text>
+  <text x="985.5555555555555" y="348" class="t3" text-anchor="start" style="font-size:13.5px">diagrams</text>
+  <rect x="1068.6666666666667" y="300" width="56.0" height="17" rx="8.5" class="tag"/>
+  <text x="1096.6666666666667" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">HARNESS</text>
+  <rect x="983.5555555555555" y="370" width="141.11111111111111" height="20" rx="10.0" class="chip-gold"/>
+  <text x="1054.111111111111" y="383.6" class="chip-text-gold" text-anchor="middle" style="font-size:7.8px">--diagram-design</text>
+  <rect x="983.5555555555555" y="400" width="86.912" height="20" rx="10.0" class="chip"/>
+  <text x="1027.0115555555556" y="413.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">diagrams/*.svg</text>
+  <rect x="983.5555555555555" y="425" width="92.12" height="20" rx="10.0" class="chip"/>
+  <text x="1029.6155555555556" y="438.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">diagrams/*.html</text>
+  <path d="M 1054.111111111111 140 L 1067.111111111111 162 L 1054.111111111111 184 L 1041.111111111111 162 Z" fill="#2a2009" stroke="#f5c451" stroke-width="1.2"/>
+  <circle cx="1054.111111111111" cy="162" r="3.2" fill="#f5c451"/>
+  <line x1="1054.111111111111" y1="184" x2="1054.111111111111" y2="206" class="edge-dim"/>
+  <circle cx="1054.111111111111" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="1054.111111111111" y="226" class="mono" text-anchor="middle">06</text>
+  <line x1="1054.111111111111" y1="239" x2="1054.111111111111" y2="286" class="edge-dim"/>
+  <rect x="1150.6666666666667" y="286" width="165.11111111111111" height="215" rx="14" class="ghost"/>
+  <text x="1164.6666666666667" y="320" class="num" text-anchor="start">07</text>
+  <text x="1164.6666666666667" y="348" class="t3" text-anchor="start" style="font-size:13.5px">audit</text>
+  <rect x="1247.7777777777778" y="300" width="56.0" height="17" rx="8.5" class="tag"/>
+  <text x="1275.7777777777778" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">HARNESS</text>
+  <rect x="1162.6666666666667" y="370" width="141.11111111111111" height="20" rx="10.0" class="chip-gold"/>
+  <text x="1233.2222222222224" y="383.6" class="chip-text-gold" text-anchor="middle" style="font-size:7.8px">--enable repo-audit</text>
+  <rect x="1162.6666666666667" y="400" width="81.70400000000001" height="20" rx="10.0" class="chip"/>
+  <text x="1203.5186666666668" y="413.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">REPO_AUDIT.md</text>
+  <rect x="1162.6666666666667" y="425" width="112.952" height="20" rx="10.0" class="chip"/>
+  <text x="1219.1426666666666" y="438.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">repolish-audit.json</text>
+  <path d="M 1233.2222222222224 140 L 1246.2222222222224 162 L 1233.2222222222224 184 L 1220.2222222222224 162 Z" fill="#2a2009" stroke="#f5c451" stroke-width="1.2"/>
+  <circle cx="1233.2222222222224" cy="162" r="3.2" fill="#f5c451"/>
+  <line x1="1233.2222222222224" y1="184" x2="1233.2222222222224" y2="206" class="edge-dim"/>
+  <circle cx="1233.2222222222224" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="1233.2222222222224" y="226" class="mono" text-anchor="middle">07</text>
+  <line x1="1233.2222222222224" y1="239" x2="1233.2222222222224" y2="286" class="edge-dim"/>
+  <rect x="1329.7777777777778" y="286" width="165.11111111111111" height="215" rx="14" class="n"/>
+  <text x="1343.7777777777778" y="320" class="num" text-anchor="start">08</text>
+  <text x="1343.7777777777778" y="348" class="t3" text-anchor="start" style="font-size:13.5px">score</text>
+  <rect x="1432.888888888889" y="300" width="50.0" height="17" rx="8.5" class="tag"/>
+  <text x="1457.888888888889" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">KERNEL</text>
+  <rect x="1341.7777777777778" y="370" width="66.08" height="20" rx="10.0" class="chip"/>
+  <text x="1374.8177777777778" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">score_runs</text>
+  <rect x="1341.7777777777778" y="395" width="86.912" height="20" rx="10.0" class="chip"/>
+  <text x="1385.2337777777777" y="408.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">plugin_results</text>
+  <circle cx="1412.3333333333335" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5"/>
+  <text x="1412.3333333333335" y="226" class="mono" text-anchor="middle">08</text>
+  <line x1="1412.3333333333335" y1="239" x2="1412.3333333333335" y2="286" class="edge-dim"/>
+  <rect x="1508.888888888889" y="286" width="165.11111111111111" height="215" rx="14" class="n"/>
+  <text x="1522.888888888889" y="320" class="num" text-anchor="start">09</text>
+  <text x="1522.888888888889" y="348" class="t3" text-anchor="start" style="font-size:13.5px">release</text>
+  <rect x="1612.0" y="300" width="50.0" height="17" rx="8.5" class="tag"/>
+  <text x="1637.0" y="312.1" class="tag-text" text-anchor="middle" style="font-size:7px">KERNEL</text>
+  <rect x="1520.888888888889" y="370" width="71.28800000000001" height="20" rx="10.0" class="chip"/>
+  <text x="1556.532888888889" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">release.zip</text>
+  <rect x="1596.176888888889" y="370" width="50.456" height="20" rx="10.0" class="chip"/>
+  <text x="1621.404888888889" y="383.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">SHA-256</text>
+  <rect x="1520.888888888889" y="395" width="55.664" height="20" rx="10.0" class="chip"/>
+  <text x="1548.720888888889" y="408.6" class="chip-text" text-anchor="middle" style="font-size:8.4px">artifact</text>
+  <path d="M 1591.4444444444446 140 L 1604.4444444444446 162 L 1591.4444444444446 184 L 1578.4444444444446 162 Z" fill="#2a2009" stroke="#f5c451" stroke-width="1.2"/>
+  <circle cx="1591.4444444444446" cy="162" r="3.2" fill="#f5c451"/>
+  <line x1="1591.4444444444446" y1="184" x2="1591.4444444444446" y2="206" class="edge-dim"/>
+  <circle cx="1591.4444444444446" cy="222" r="17" fill="#050506" stroke="#f5c451" stroke-width="1.5"/>
+  <text x="1591.4444444444446" y="226" class="mono" text-anchor="middle">09</text>
+  <line x1="1591.4444444444446" y1="239" x2="1591.4444444444446" y2="286" class="edge-dim"/>
+  <line x1="175.55555555555554" y1="222" x2="320.6666666666667" y2="222" class="edge"/>
+  <line x1="354.6666666666667" y1="222" x2="499.7777777777778" y2="222" class="edge"/>
+  <line x1="533.7777777777778" y1="222" x2="678.8888888888889" y2="222" class="edge"/>
+  <line x1="712.8888888888889" y1="222" x2="858.0" y2="222" class="edge"/>
+  <line x1="892.0" y1="222" x2="1037.111111111111" y2="222" class="edge-dash"/>
+  <line x1="1071.111111111111" y1="222" x2="1216.2222222222224" y2="222" class="edge-dash"/>
+  <line x1="1250.2222222222224" y1="222" x2="1395.3333333333335" y2="222" class="edge-dash"/>
+  <line x1="1429.3333333333335" y1="222" x2="1574.4444444444446" y2="222" class="edge"/>
+  <g>
+    <rect x="60" y="540" width="1630" height="210" rx="18" class="zone"/>
+    <circle cx="82" cy="563" r="3.2" fill="#f5c451" fill-opacity="0.85"/>
+    <text x="94" y="567" class="zone-label">CHECKPOINTS</text>
+  </g>
+  <rect x="76" y="590" width="430" height="120" rx="14" class="k"/>
+  <text x="291.0" y="614.0" class="t" text-anchor="middle">workflow_runs</text>
+  <rect x="90" y="628" width="92" height="22" rx="11.0" class="chip"/>
+  <text x="136.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">queued</text>
+  <rect x="190" y="628" width="92" height="22" rx="11.0" class="chip"/>
+  <text x="236.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">running</text>
+  <rect x="290" y="628" width="92" height="22" rx="11.0" class="chip"/>
+  <text x="336.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">completed</text>
+  <rect x="390" y="628" width="92" height="22" rx="11.0" class="chip"/>
+  <text x="436.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">failed</text>
+  <rect x="522" y="590" width="500" height="120" rx="14" class="k"/>
+  <text x="772.0" y="614.0" class="t" text-anchor="middle">workflow_phases</text>
+  <rect x="536" y="628" width="150" height="22" rx="11.0" class="chip"/>
+  <text x="611.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">attempt</text>
+  <rect x="696" y="628" width="150" height="22" rx="11.0" class="chip"/>
+  <text x="771.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">status</text>
+  <rect x="856" y="628" width="150" height="22" rx="11.0" class="chip"/>
+  <text x="931.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">summary</text>
+  <rect x="536" y="656" width="150" height="22" rx="11.0" class="chip"/>
+  <text x="611.0" y="670.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">evidence</text>
+  <rect x="696" y="656" width="150" height="22" rx="11.0" class="chip"/>
+  <text x="771.0" y="670.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">error</text>
+  <rect x="1038" y="590" width="636" height="120" rx="14" class="k"/>
+  <text x="1356.0" y="614.0" class="t" text-anchor="middle">resume</text>
+  <rect x="1052" y="628" width="296" height="22" rx="11.0" class="chip"/>
+  <text x="1200.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">skip completed</text>
+  <rect x="1356" y="628" width="296" height="22" rx="11.0" class="chip"/>
+  <text x="1504.0" y="642.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">first incomplete</text>
+  <rect x="1052" y="656" width="296" height="22" rx="11.0" class="chip"/>
+  <text x="1200.0" y="670.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">attempt + 1</text>
+  <rect x="1356" y="656" width="296" height="22" rx="11.0" class="chip"/>
+  <text x="1504.0" y="670.6" class="chip-text" text-anchor="middle" style="font-size:8.6px">new worker</text>
+  <path d="M 506 650 L 522 650" class="edge" marker-end="url(#steps-arrow-gold)"/>
+  <path d="M 1022 650 L 1038 650" class="edge" marker-end="url(#steps-arrow-gold)"/>
+</svg>

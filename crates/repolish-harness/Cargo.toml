@@ -1,0 +1,15 @@
+[package]
+name = "repolish-harness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Generic harness protocol with OpenCode-first project-local integration"
+
+[dependencies]
+repolish-core = { path = "../repolish-core" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+similar = "2.7.0"
+
+[dev-dependencies]
+tempfile = "3.27.0"

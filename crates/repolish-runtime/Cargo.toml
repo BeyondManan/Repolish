@@ -1,0 +1,12 @@
+[package]
+name = "repolish-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Repolish-owned tool runtime, approval middleware and workspace executor for harness compute engines"
+
+[dependencies]
+repolish-core = { path = "../repolish-core" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tempfile = "3.27.0"

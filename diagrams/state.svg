@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-labelledby="state-title state-desc">
+  <title id="state-title">Repolish state machine</title>
+  <desc id="state-desc">Lifecycle states for sessions, workflow runs, phases, compute sessions and tool calls.</desc>
+  <defs>
+    <radialGradient id="state-bg" cx="50%" cy="-8%" r="118%">
+      <stop offset="0%" stop-color="#2b2109"/>
+      <stop offset="34%" stop-color="#110e07"/>
+      <stop offset="72%" stop-color="#080807"/>
+      <stop offset="100%" stop-color="#040405"/>
+    </radialGradient>
+    <radialGradient id="state-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="state-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19150a"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="state-focal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8cf68"/>
+      <stop offset="55%" stop-color="#eab13a"/>
+      <stop offset="100%" stop-color="#c98f1e"/>
+    </linearGradient>
+    <linearGradient id="state-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f5f36" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f5c451" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6f5f36" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="state-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f5c451" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="state-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#f5c451" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="state-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="state-arrow" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#a39160"/>
+    </marker>
+    <marker id="state-arrow-gold" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#f5c451"/>
+    </marker>
+    <marker id="state-arrow-dim" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#6f5f36"/>
+    </marker>
+    <style>
+      .brand { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; letter-spacing:3.2px; fill:#a39160; }
+      .view-title { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:27px; font-weight:600; letter-spacing:-0.4px; fill:#fff1c2; }
+      .meta { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; letter-spacing:1.8px; fill:#6f5f36; }
+      .zone { fill:#f5c451; fill-opacity:0.018; stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .zone-label { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:600; letter-spacing:2.2px; fill:#a39160; }
+      .n { fill:#0e0d0a; stroke:#3b3018; stroke-width:1.15; }
+      .k { fill:#13110b; stroke:#6b5320; stroke-width:1.15; }
+      .e { fill:#08080a; stroke:#2a2316; stroke-width:1.1; }
+      .focal { fill:url(#state-focal); stroke:#ffdf8a; stroke-width:1.2; }
+      .ghost { fill:#050506; fill-opacity:0.35; stroke:#6f5f36; stroke-width:1; stroke-dasharray:5 5; }
+      .t { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; font-weight:600; fill:#fff1c2; }
+      .t2 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; font-weight:600; fill:#ffdf8a; }
+      .t3 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:11.5px; font-weight:600; fill:#e8d295; }
+      .tdark { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; font-weight:700; fill:#171205; }
+      .s { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:400; fill:#a39160; }
+      .mono { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:11px; font-weight:500; fill:#ffdf8a; }
+      .num { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:26px; font-weight:700; fill:#f5c451; }
+      .chip { fill:#15120a; stroke:#3d3117; stroke-width:1; }
+      .chip-gold { fill:#2a2009; stroke:#7d6226; stroke-width:1; }
+      .chip-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; fill:#d7bd7e; }
+      .chip-text-gold { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; fill:#ffdf8a; }
+      .tag { fill:#211a0a; stroke:#6f5822; stroke-width:1; }
+      .tag-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:8.5px; font-weight:600; letter-spacing:1.2px; fill:#f5c451;; }
+      .edge { fill:none; stroke:#a39160; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-gold { fill:none; stroke:#f5c451; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dim { fill:none; stroke:#6f5f36; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dash { stroke-dasharray:6 6; }
+      .elabel-bg { fill:#070707; stroke:#332a15; stroke-width:1; }
+      .elabel { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:500; letter-spacing:0.2px; fill:#c7ad6f; }
+      .divider { stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .life { stroke:#6f5f36; stroke-width:1.2; stroke-dasharray:4 5; }
+    </style>
+  </defs>
+  <rect width="1700" height="1100" fill="url(#state-bg)"/>
+  <rect width="1700" height="1100" fill="url(#state-grid)"/>
+  <rect width="1700" height="1100" fill="url(#state-dots)" opacity="0.5"/>
+  <rect width="1700" height="1100" fill="none" stroke="#f5c451" stroke-opacity="0.13" stroke-width="1"/>
+  <g>
+    <circle cx="66" cy="44" r="4.5" fill="#f5c451" filter="url(#state-soft)"/>
+    <text x="82" y="48" class="brand">REPOLISH</text>
+    <text x="64" y="86" class="view-title">State machines</text>
+    <text x="1636" y="48" class="meta" text-anchor="end">SYSTEM VIEW 07 / 11</text>
+    <text x="1636" y="68" class="meta" text-anchor="end">v0.1.0</text>
+    <line x1="64" y1="104" x2="1636" y2="104" class="divider"/>
+  </g>
+  <rect x="60" y="120" width="1580" height="150" rx="16" class="n"/>
+  <text x="92" y="162" class="t2">SESSION</text>
+  <text x="92" y="182" class="s">sessions</text>
+  <line x1="250" y1="144" x2="250" y2="246" class="divider"/>
+  <rect x="60" y="285" width="1580" height="190" rx="16" class="n"/>
+  <text x="92" y="327" class="t2">WORKFLOW RUN</text>
+  <text x="92" y="347" class="s">workflow_runs</text>
+  <line x1="250" y1="309" x2="250" y2="451" class="divider"/>
+  <rect x="60" y="490" width="1580" height="180" rx="16" class="n"/>
+  <text x="92" y="532" class="t2">PHASE</text>
+  <text x="92" y="552" class="s">workflow_phases</text>
+  <line x1="250" y1="514" x2="250" y2="646" class="divider"/>
+  <rect x="60" y="685" width="1580" height="180" rx="16" class="n"/>
+  <text x="92" y="727" class="t2">COMPUTE</text>
+  <text x="92" y="747" class="s">compute_sessions</text>
+  <line x1="250" y1="709" x2="250" y2="841" class="divider"/>
+  <rect x="60" y="880" width="1580" height="170" rx="16" class="n"/>
+  <text x="92" y="922" class="t2">TOOL CALL</text>
+  <text x="92" y="942" class="s">tool_calls</text>
+  <line x1="250" y1="904" x2="250" y2="1026" class="divider"/>
+  <circle cx="300" cy="195" r="7" fill="#f5c451"/>
+  <path d="M 307 195 L 360 195" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="360" y="165" width="180" height="60" rx="30" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="450.0" y="199.0" class="mono" text-anchor="middle" fill="#ffdf8a">active</text>
+  <rect x="720" y="165" width="180" height="60" rx="30" fill="#0a0a0c" stroke="#2a2316" stroke-width="1.4"/>
+  <text x="810.0" y="199.0" class="mono" text-anchor="middle" fill="#a39160">ended</text>
+  <path d="M 540 195 L 720 195" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="608.3" y="173" width="43.5" height="20" rx="10" class="elabel-bg"/><text x="630.0" y="186.5" class="elabel" text-anchor="middle">close</text>
+  <rect x="300" y="335" width="170" height="58" rx="29" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="385.0" y="368.0" class="mono" text-anchor="middle" fill="#ffdf8a">queued</text>
+  <rect x="550" y="335" width="170" height="58" rx="29" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="635.0" y="368.0" class="mono" text-anchor="middle" fill="#ffdf8a">running</text>
+  <rect x="800" y="335" width="190" height="58" rx="29" fill="#17130a" stroke="#7d6226" stroke-width="1.4"/>
+  <text x="895.0" y="368.0" class="mono" text-anchor="middle" fill="#fff1c2">completed</text>
+  <rect x="800" y="415" width="190" height="46" rx="23" fill="#1a0d08" stroke="#b85735" stroke-width="1.4"/>
+  <text x="895.0" y="442.0" class="mono" text-anchor="middle" fill="#ffc09a">failed</text>
+  <rect x="1080" y="335" width="190" height="58" rx="29" fill="#0a0a0c" stroke="#2a2316" stroke-width="1.4"/>
+  <text x="1175.0" y="368.0" class="mono" text-anchor="middle" fill="#a39160">release.zip</text>
+  <path d="M 470 364 L 550 364" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="490.0" y="342" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="510.0" y="355.5" class="elabel" text-anchor="middle">start</text>
+  <path d="M 720 364 L 800 364" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="742.6" y="342" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="760.0" y="355.5" class="elabel" text-anchor="middle">done</text>
+  <path d="M 720 380 L 748.0 380.0 Q 760 380 760.0 392.0 L 760.0 426.0 Q 760 438 772.0 438.0 L 800 438" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="740.0" y="400" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="760.0" y="413.5" class="elabel" text-anchor="middle">error</text>
+  <path d="M 800 438 L 397.0 438.0 Q 385 438 385.0 426.0 L 385 393" class="edge-gold edge-dash" marker-end="url(#state-arrow-gold)"/>
+  <rect x="577.4" y="428" width="45.2" height="20" rx="10" class="elabel-bg"/><text x="600.0" y="441.5" class="elabel" text-anchor="middle">resume</text>
+  <path d="M 990 364 L 1080 364" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="1012.4" y="342" width="45.2" height="20" rx="10" class="elabel-bg"/><text x="1035.0" y="355.5" class="elabel" text-anchor="middle">output</text>
+  <rect x="300" y="540" width="170" height="58" rx="29" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="385.0" y="573.0" class="mono" text-anchor="middle" fill="#ffdf8a">running</text>
+  <rect x="560" y="535" width="190" height="52" rx="26" fill="#17130a" stroke="#7d6226" stroke-width="1.4"/>
+  <text x="655.0" y="565.0" class="mono" text-anchor="middle" fill="#fff1c2">completed</text>
+  <rect x="560" y="610" width="190" height="46" rx="23" fill="#1a0d08" stroke="#b85735" stroke-width="1.4"/>
+  <text x="655.0" y="637.0" class="mono" text-anchor="middle" fill="#ffc09a">failed</text>
+  <path d="M 470 569 L 560 561" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="497.6" y="542" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="515.0" y="555.5" class="elabel" text-anchor="middle">gate</text>
+  <path d="M 470 584 L 508.0 584.0 Q 520 584 520.0 596.0 L 520.0 621.0 Q 520 633 532.0 633.0 L 560 633" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="500.0" y="598" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="520.0" y="611.5" class="elabel" text-anchor="middle">error</text>
+  <path d="M 655 610 L 655 587" class="edge-gold edge-dash" marker-end="url(#state-arrow-gold)"/>
+  <rect x="669.6" y="588" width="60.9" height="20" rx="10" class="elabel-bg"/><text x="700.0" y="601.5" class="elabel" text-anchor="middle">attempt+1</text>
+  <rect x="300" y="730" width="170" height="56" rx="28" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="385.0" y="762.0" class="mono" text-anchor="middle" fill="#ffdf8a">queued</text>
+  <rect x="550" y="730" width="170" height="56" rx="28" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="635.0" y="762.0" class="mono" text-anchor="middle" fill="#ffdf8a">running</text>
+  <rect x="810" y="710" width="180" height="46" rx="23" fill="#17130a" stroke="#7d6226" stroke-width="1.4"/>
+  <text x="900.0" y="737.0" class="mono" text-anchor="middle" fill="#fff1c2">completed</text>
+  <rect x="810" y="760" width="180" height="44" rx="22" fill="#1a0d08" stroke="#b85735" stroke-width="1.4"/>
+  <text x="900.0" y="786.0" class="mono" text-anchor="middle" fill="#ffc09a">failed</text>
+  <rect x="550" y="810" width="170" height="44" rx="22" fill="#0a0a0c" stroke="#2a2316" stroke-width="1.4"/>
+  <text x="635.0" y="836.0" class="mono" text-anchor="middle" fill="#a39160">cancelled</text>
+  <path d="M 470 758 L 550 758" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="490.0" y="736" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="510.0" y="749.5" class="elabel" text-anchor="middle">start</text>
+  <path d="M 720 750 L 768.0 750.0 Q 780 750 780.0 738.0 L 780.0 745.0 Q 780 733 792.0 733.0 L 810 733" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="742.6" y="710" width="34.8" height="20" rx="10" class="elabel-bg"/><text x="760.0" y="723.5" class="elabel" text-anchor="middle">done</text>
+  <path d="M 720 766 L 768.0 766.0 Q 780 766 780.0 778.0 L 780.0 770.0 Q 780 782 792.0 782.0 L 810 782" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="740.0" y="766" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="760.0" y="779.5" class="elabel" text-anchor="middle">error</text>
+  <path d="M 635 786 L 635 810" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="647.4" y="788" width="45.2" height="20" rx="10" class="elabel-bg"/><text x="670.0" y="801.5" class="elabel" text-anchor="middle">cancel</text>
+  <rect x="300" y="925" width="170" height="56" rx="28" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="385.0" y="957.0" class="mono" text-anchor="middle" fill="#ffdf8a">approved</text>
+  <rect x="550" y="925" width="170" height="56" rx="28" fill="#221a0a" stroke="#f5c451" stroke-width="1.4"/>
+  <text x="635.0" y="957.0" class="mono" text-anchor="middle" fill="#ffdf8a">running</text>
+  <rect x="810" y="905" width="180" height="46" rx="23" fill="#17130a" stroke="#7d6226" stroke-width="1.4"/>
+  <text x="900.0" y="932.0" class="mono" text-anchor="middle" fill="#fff1c2">succeeded</text>
+  <rect x="810" y="955" width="180" height="44" rx="22" fill="#1a0d08" stroke="#b85735" stroke-width="1.4"/>
+  <text x="900.0" y="981.0" class="mono" text-anchor="middle" fill="#ffc09a">failed</text>
+  <rect x="550" y="1000" width="170" height="38" rx="19" fill="#0a0a0c" stroke="#2a2316" stroke-width="1.4"/>
+  <text x="635.0" y="1023.0" class="mono" text-anchor="middle" fill="#a39160">cancelled</text>
+  <path d="M 470 953 L 550 953" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="484.8" y="931" width="50.5" height="20" rx="10" class="elabel-bg"/><text x="510.0" y="944.5" class="elabel" text-anchor="middle">execute</text>
+  <path d="M 720 945 L 768.0 945.0 Q 780 945 780.0 933.0 L 780.0 940.0 Q 780 928 792.0 928.0 L 810 928" class="edge-gold" marker-end="url(#state-arrow-gold)"/>
+  <rect x="747.8" y="905" width="24.4" height="20" rx="10" class="elabel-bg"/><text x="760.0" y="918.5" class="elabel" text-anchor="middle">ok</text>
+  <path d="M 720 961 L 768.0 961.0 Q 780 961 780.0 973.0 L 780.0 965.0 Q 780 977 792.0 977.0 L 810 977" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="740.0" y="960" width="40.0" height="20" rx="10" class="elabel-bg"/><text x="760.0" y="973.5" class="elabel" text-anchor="middle">error</text>
+  <path d="M 635 981 L 635 1000" class="edge" marker-end="url(#state-arrow)"/>
+  <rect x="647.4" y="981" width="45.2" height="20" rx="10" class="elabel-bg"/><text x="670.0" y="994.5" class="elabel" text-anchor="middle">cancel</text>
+</svg>

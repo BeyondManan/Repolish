@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" role="img" aria-labelledby="sequence-title sequence-desc">
+  <title id="sequence-title">Repolish tool call sequence</title>
+  <desc id="sequence-desc">Sequence of a runtime MCP tool call through the bridge, core service, runtime, workspace and SQLite, plus a control-tool path.</desc>
+  <defs>
+    <radialGradient id="sequence-bg" cx="50%" cy="-8%" r="118%">
+      <stop offset="0%" stop-color="#2b2109"/>
+      <stop offset="34%" stop-color="#110e07"/>
+      <stop offset="72%" stop-color="#080807"/>
+      <stop offset="100%" stop-color="#040405"/>
+    </radialGradient>
+    <radialGradient id="sequence-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sequence-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19150a"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="sequence-focal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8cf68"/>
+      <stop offset="55%" stop-color="#eab13a"/>
+      <stop offset="100%" stop-color="#c98f1e"/>
+    </linearGradient>
+    <linearGradient id="sequence-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f5f36" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f5c451" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6f5f36" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="sequence-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f5c451" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="sequence-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#f5c451" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="sequence-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="sequence-arrow" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#a39160"/>
+    </marker>
+    <marker id="sequence-arrow-gold" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#f5c451"/>
+    </marker>
+    <marker id="sequence-arrow-dim" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#6f5f36"/>
+    </marker>
+    <style>
+      .brand { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; letter-spacing:3.2px; fill:#a39160; }
+      .view-title { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:27px; font-weight:600; letter-spacing:-0.4px; fill:#fff1c2; }
+      .meta { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; letter-spacing:1.8px; fill:#6f5f36; }
+      .zone { fill:#f5c451; fill-opacity:0.018; stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .zone-label { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:600; letter-spacing:2.2px; fill:#a39160; }
+      .n { fill:#0e0d0a; stroke:#3b3018; stroke-width:1.15; }
+      .k { fill:#13110b; stroke:#6b5320; stroke-width:1.15; }
+      .e { fill:#08080a; stroke:#2a2316; stroke-width:1.1; }
+      .focal { fill:url(#sequence-focal); stroke:#ffdf8a; stroke-width:1.2; }
+      .ghost { fill:#050506; fill-opacity:0.35; stroke:#6f5f36; stroke-width:1; stroke-dasharray:5 5; }
+      .t { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; font-weight:600; fill:#fff1c2; }
+      .t2 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; font-weight:600; fill:#ffdf8a; }
+      .t3 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:11.5px; font-weight:600; fill:#e8d295; }
+      .tdark { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; font-weight:700; fill:#171205; }
+      .s { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:400; fill:#a39160; }
+      .mono { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:11px; font-weight:500; fill:#ffdf8a; }
+      .num { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:26px; font-weight:700; fill:#f5c451; }
+      .chip { fill:#15120a; stroke:#3d3117; stroke-width:1; }
+      .chip-gold { fill:#2a2009; stroke:#7d6226; stroke-width:1; }
+      .chip-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; fill:#d7bd7e; }
+      .chip-text-gold { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; fill:#ffdf8a; }
+      .tag { fill:#211a0a; stroke:#6f5822; stroke-width:1; }
+      .tag-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:8.5px; font-weight:600; letter-spacing:1.2px; fill:#f5c451;; }
+      .edge { fill:none; stroke:#a39160; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-gold { fill:none; stroke:#f5c451; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dim { fill:none; stroke:#6f5f36; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dash { stroke-dasharray:6 6; }
+      .elabel-bg { fill:#070707; stroke:#332a15; stroke-width:1; }
+      .elabel { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:500; letter-spacing:0.2px; fill:#c7ad6f; }
+      .divider { stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .life { stroke:#6f5f36; stroke-width:1.2; stroke-dasharray:4 5; }
+    </style>
+  </defs>
+  <rect width="1800" height="1050" fill="url(#sequence-bg)"/>
+  <rect width="1800" height="1050" fill="url(#sequence-grid)"/>
+  <rect width="1800" height="1050" fill="url(#sequence-dots)" opacity="0.5"/>
+  <rect width="1800" height="1050" fill="none" stroke="#f5c451" stroke-opacity="0.13" stroke-width="1"/>
+  <g>
+    <circle cx="66" cy="44" r="4.5" fill="#f5c451" filter="url(#sequence-soft)"/>
+    <text x="82" y="48" class="brand">REPOLISH</text>
+    <text x="64" y="86" class="view-title">Tool call sequence</text>
+    <text x="1736" y="48" class="meta" text-anchor="end">SYSTEM VIEW 05 / 11</text>
+    <text x="1736" y="68" class="meta" text-anchor="end">v0.1.0</text>
+    <line x1="64" y1="104" x2="1736" y2="104" class="divider"/>
+  </g>
+  <rect x="70" y="128" width="220" height="68" rx="14" class="k"/>
+  <text x="180.0" y="154" class="t" text-anchor="middle">Harness</text>
+  <text x="180.0" y="172" class="s" text-anchor="middle">MCP client</text>
+  <line x1="180.0" y1="196" x2="180.0" y2="1002" class="life"/>
+  <rect x="330" y="128" width="260" height="68" rx="14" class="k"/>
+  <text x="460.0" y="154" class="t" text-anchor="middle">MCP bridge</text>
+  <text x="460.0" y="172" class="s" text-anchor="middle">repolish mcp</text>
+  <line x1="460.0" y1="196" x2="460.0" y2="1002" class="life"/>
+  <rect x="630" y="128" width="260" height="68" rx="14" class="k"/>
+  <text x="760.0" y="154" class="t" text-anchor="middle">Core service</text>
+  <text x="760.0" y="172" class="s" text-anchor="middle">repolish-core</text>
+  <line x1="760.0" y1="196" x2="760.0" y2="1002" class="life"/>
+  <rect x="930" y="128" width="240" height="68" rx="14" class="k"/>
+  <text x="1050.0" y="154" class="t" text-anchor="middle">Runtime</text>
+  <text x="1050.0" y="172" class="s" text-anchor="middle">root access</text>
+  <line x1="1050.0" y1="196" x2="1050.0" y2="1002" class="life"/>
+  <rect x="1210" y="128" width="260" height="68" rx="14" class="k"/>
+  <text x="1340.0" y="154" class="t" text-anchor="middle">Workspace</text>
+  <text x="1340.0" y="172" class="s" text-anchor="middle">derived · in-place</text>
+  <line x1="1340.0" y1="196" x2="1340.0" y2="1002" class="life"/>
+  <rect x="1510" y="128" width="220" height="68" rx="14" class="k"/>
+  <text x="1620.0" y="154" class="t" text-anchor="middle">SQLite</text>
+  <text x="1620.0" y="172" class="s" text-anchor="middle">repolish.db</text>
+  <line x1="1620.0" y1="196" x2="1620.0" y2="1002" class="life"/>
+  <rect x="456.0" y="216" width="8" height="544" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <rect x="756.0" y="286" width="8" height="474" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <rect x="1046.0" y="360" width="8" height="400" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <rect x="1336.0" y="500" width="8" height="170" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <rect x="1616.0" y="392" width="8" height="368" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <rect x="456.0" y="832" width="8" height="164" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <rect x="756.0" y="850" width="8" height="110" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <rect x="1616.0" y="900" width="8" height="40" rx="4" fill="#221a0a" stroke="#6b5320" stroke-width="1" opacity="0.85"/>
+  <path d="M 180.0 232 L 460.0 232" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="281.8" y="218" width="76.5" height="20" rx="10" class="elabel-bg"/><text x="320.0" y="231.5" class="elabel" text-anchor="middle">1 initialize</text>
+  <path d="M 180.0 266 L 460.0 266" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="281.8" y="252" width="76.5" height="20" rx="10" class="elabel-bg"/><text x="320.0" y="265.5" class="elabel" text-anchor="middle">2 tools/call</text>
+  <path d="M 460.0 300 L 760.0 300" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="561.3" y="286" width="97.3" height="20" rx="10" class="elabel-bg"/><text x="610.0" y="299.5" class="elabel" text-anchor="middle">3 ensure session</text>
+  <path d="M 760.0 334 L 460.0 334" class="edge-dash" marker-end="url(#sequence-arrow)"/>
+  <rect x="579.6" y="320" width="60.9" height="20" rx="10" class="elabel-bg"/><text x="610.0" y="333.5" class="elabel" text-anchor="middle">4 session</text>
+  <path d="M 460.0 368 L 1050.0 368" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="698.5" y="354" width="113.0" height="20" rx="10" class="elabel-bg"/><text x="755.0" y="367.5" class="elabel" text-anchor="middle">5 request_tool_call</text>
+  <path d="M 1050.0 402 L 1620.0 402" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="1268.1" y="388" width="133.8" height="20" rx="10" class="elabel-bg"/><text x="1335.0" y="401.5" class="elabel" text-anchor="middle">6 load session · policy</text>
+  <path d="M 1050.0 436 L 1620.0 436" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="1257.7" y="422" width="154.6" height="20" rx="10" class="elabel-bg"/><text x="1335.0" y="435.5" class="elabel" text-anchor="middle">7 tool_call · events · live</text>
+  <path d="M 1050.0 470 L 1340.0 470" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="1164.6" y="456" width="60.9" height="20" rx="10" class="elabel-bg"/><text x="1195.0" y="469.5" class="elabel" text-anchor="middle">8 execute</text>
+  <path d="M 1340.0 504 L 1050.0 504" class="edge-dash" marker-end="url(#sequence-arrow)"/>
+  <rect x="1135.9" y="490" width="118.2" height="20" rx="10" class="elabel-bg"/><text x="1195.0" y="503.5" class="elabel" text-anchor="middle">9 result · exit code</text>
+  <path d="M 1050.0 538 L 1620.0 538" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="1278.5" y="524" width="113.0" height="20" rx="10" class="elabel-bg"/><text x="1335.0" y="537.5" class="elabel" text-anchor="middle">10 finish_tool_call</text>
+  <path d="M 1050.0 572 L 760.0 572" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="853.7" y="558" width="102.5" height="20" rx="10" class="elabel-bg"/><text x="905.0" y="571.5" class="elabel" text-anchor="middle">11 sync_workspace</text>
+  <path d="M 760.0 606 L 1340.0 606" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="1009.1" y="592" width="81.7" height="20" rx="10" class="elabel-bg"/><text x="1050.0" y="605.5" class="elabel" text-anchor="middle">12 read files</text>
+  <path d="M 1340.0 640 L 760.0 640" class="edge-dash" marker-end="url(#sequence-arrow)"/>
+  <rect x="1001.3" y="626" width="97.3" height="20" rx="10" class="elabel-bg"/><text x="1050.0" y="639.5" class="elabel" text-anchor="middle">13 baseline diff</text>
+  <path d="M 760.0 674 L 1620.0 674" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="1157.0" y="660" width="66.1" height="20" rx="10" class="elabel-bg"/><text x="1190.0" y="673.5" class="elabel" text-anchor="middle">14 changes</text>
+  <path d="M 1050.0 708 L 460.0 708" class="edge-dash" marker-end="url(#sequence-arrow)"/>
+  <rect x="714.1" y="694" width="81.7" height="20" rx="10" class="elabel-bg"/><text x="755.0" y="707.5" class="elabel" text-anchor="middle">15 ToolResult</text>
+  <path d="M 460.0 742 L 180.0 742" class="edge-dash" marker-end="url(#sequence-arrow)"/>
+  <rect x="260.9" y="728" width="118.2" height="20" rx="10" class="elabel-bg"/><text x="320.0" y="741.5" class="elabel" text-anchor="middle">16 structuredContent</text>
+  <line x1="90" y1="804" x2="1710" y2="804" class="divider"/>
+  <rect x="859.5" y="794" width="81.0" height="20" rx="10" class="elabel-bg"/><text x="900.0" y="807.5" class="elabel" text-anchor="middle">control tool</text>
+  <path d="M 180.0 848 L 460.0 848" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="242.7" y="834" width="154.6" height="20" rx="10" class="elabel-bg"/><text x="320.0" y="847.5" class="elabel" text-anchor="middle">A tools/call repolish_score</text>
+  <path d="M 460.0 884 L 760.0 884" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="566.5" y="870" width="86.9" height="20" rx="10" class="elabel-bg"/><text x="610.0" y="883.5" class="elabel" text-anchor="middle">B control tool</text>
+  <path d="M 760.0 920 L 1620.0 920" class="edge-gold" marker-end="url(#sequence-arrow-gold)"/>
+  <rect x="1133.5" y="906" width="113.0" height="20" rx="10" class="elabel-bg"/><text x="1190.0" y="919.5" class="elabel" text-anchor="middle">C score · artifacts</text>
+  <path d="M 760.0 956 L 460.0 956" class="edge-dash" marker-end="url(#sequence-arrow)"/>
+  <rect x="582.2" y="942" width="55.7" height="20" rx="10" class="elabel-bg"/><text x="610.0" y="955.5" class="elabel" text-anchor="middle">D result</text>
+  <path d="M 460.0 992 L 180.0 992" class="edge-dash" marker-end="url(#sequence-arrow)"/>
+  <rect x="292.2" y="978" width="55.7" height="20" rx="10" class="elabel-bg"/><text x="320.0" y="991.5" class="elabel" text-anchor="middle">E result</text>
+</svg>

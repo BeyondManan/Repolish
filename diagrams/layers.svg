@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950" role="img" aria-labelledby="layers-title layers-desc">
+  <title id="layers-title">Repolish layer stack</title>
+  <desc id="layers-desc">Seven-layer view from compute harnesses through MCP protocol, orchestration, analysis kernels, runtime, workspace and persistence.</desc>
+  <defs>
+    <radialGradient id="layers-bg" cx="50%" cy="-8%" r="118%">
+      <stop offset="0%" stop-color="#2b2109"/>
+      <stop offset="34%" stop-color="#110e07"/>
+      <stop offset="72%" stop-color="#080807"/>
+      <stop offset="100%" stop-color="#040405"/>
+    </radialGradient>
+    <radialGradient id="layers-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="layers-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19150a"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="layers-focal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8cf68"/>
+      <stop offset="55%" stop-color="#eab13a"/>
+      <stop offset="100%" stop-color="#c98f1e"/>
+    </linearGradient>
+    <linearGradient id="layers-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f5f36" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f5c451" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6f5f36" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="layers-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f5c451" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="layers-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#f5c451" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="layers-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="layers-arrow" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#a39160"/>
+    </marker>
+    <marker id="layers-arrow-gold" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#f5c451"/>
+    </marker>
+    <marker id="layers-arrow-dim" markerWidth="9" markerHeight="9" refX="7.6" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8.4,4.5 L0,8 Z" fill="#6f5f36"/>
+    </marker>
+    <style>
+      .brand { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; letter-spacing:3.2px; fill:#a39160; }
+      .view-title { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:27px; font-weight:600; letter-spacing:-0.4px; fill:#fff1c2; }
+      .meta { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; letter-spacing:1.8px; fill:#6f5f36; }
+      .zone { fill:#f5c451; fill-opacity:0.018; stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .zone-label { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:600; letter-spacing:2.2px; fill:#a39160; }
+      .n { fill:#0e0d0a; stroke:#3b3018; stroke-width:1.15; }
+      .k { fill:#13110b; stroke:#6b5320; stroke-width:1.15; }
+      .e { fill:#08080a; stroke:#2a2316; stroke-width:1.1; }
+      .focal { fill:url(#layers-focal); stroke:#ffdf8a; stroke-width:1.2; }
+      .ghost { fill:#050506; fill-opacity:0.35; stroke:#6f5f36; stroke-width:1; stroke-dasharray:5 5; }
+      .t { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; font-weight:600; fill:#fff1c2; }
+      .t2 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; font-weight:600; fill:#ffdf8a; }
+      .t3 { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:11.5px; font-weight:600; fill:#e8d295; }
+      .tdark { font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; font-weight:700; fill:#171205; }
+      .s { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:400; fill:#a39160; }
+      .mono { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:11px; font-weight:500; fill:#ffdf8a; }
+      .num { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:26px; font-weight:700; fill:#f5c451; }
+      .chip { fill:#15120a; stroke:#3d3117; stroke-width:1; }
+      .chip-gold { fill:#2a2009; stroke:#7d6226; stroke-width:1; }
+      .chip-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:500; fill:#d7bd7e; }
+      .chip-text-gold { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:10px; font-weight:600; fill:#ffdf8a; }
+      .tag { fill:#211a0a; stroke:#6f5822; stroke-width:1; }
+      .tag-text { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:8.5px; font-weight:600; letter-spacing:1.2px; fill:#f5c451;; }
+      .edge { fill:none; stroke:#a39160; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-gold { fill:none; stroke:#f5c451; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dim { fill:none; stroke:#6f5f36; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+      .edge-dash { stroke-dasharray:6 6; }
+      .elabel-bg { fill:#070707; stroke:#332a15; stroke-width:1; }
+      .elabel { font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size:9.5px; font-weight:500; letter-spacing:0.2px; fill:#c7ad6f; }
+      .divider { stroke:#f5c451; stroke-opacity:0.16; stroke-width:1; }
+      .life { stroke:#6f5f36; stroke-width:1.2; stroke-dasharray:4 5; }
+    </style>
+  </defs>
+  <rect width="1600" height="950" fill="url(#layers-bg)"/>
+  <rect width="1600" height="950" fill="url(#layers-grid)"/>
+  <rect width="1600" height="950" fill="url(#layers-dots)" opacity="0.5"/>
+  <rect width="1600" height="950" fill="none" stroke="#f5c451" stroke-opacity="0.13" stroke-width="1"/>
+  <g>
+    <circle cx="66" cy="44" r="4.5" fill="#f5c451" filter="url(#layers-soft)"/>
+    <text x="82" y="48" class="brand">REPOLISH</text>
+    <text x="64" y="86" class="view-title">Layers</text>
+    <text x="1536" y="48" class="meta" text-anchor="end">SYSTEM VIEW 10 / 11</text>
+    <text x="1536" y="68" class="meta" text-anchor="end">v0.1.0</text>
+    <line x1="64" y1="104" x2="1536" y2="104" class="divider"/>
+  </g>
+  <rect x="120" y="132" width="1400" height="90" rx="16" class="n"/>
+  <text x="146" y="180" class="num" text-anchor="start">L7</text>
+  <text x="148" y="202" class="zone-label" text-anchor="start">COMPUTE</text>
+  <line x1="286" y1="148" x2="286" y2="206" class="divider"/>
+  <rect x="314" y="150" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="344.56" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">OpenCode</text>
+  <rect x="381.12" y="150" width="78.78999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="420.515" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">Claude Code</text>
+  <rect x="465.90999999999997" y="150" width="43.45" height="22" rx="11.0" class="chip"/>
+  <text x="487.635" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">Codex</text>
+  <rect x="515.36" y="150" width="55.23" height="22" rx="11.0" class="chip"/>
+  <text x="542.975" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">generic</text>
+  <rect x="576.59" y="150" width="90.57" height="22" rx="11.0" class="chip"/>
+  <text x="621.875" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">provider auth</text>
+  <rect x="673.1600000000001" y="150" width="67.00999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="706.6650000000001" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">reasoning</text>
+  <rect x="746.1700000000001" y="150" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="776.73" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">planning</text>
+  <rect x="813.2900000000001" y="150" width="78.78999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="852.6850000000001" y="164.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">tool choice</text>
+  <rect x="120" y="236" width="1400" height="90" rx="16" class="n"/>
+  <text x="146" y="284" class="num" text-anchor="start">L6</text>
+  <text x="148" y="306" class="zone-label" text-anchor="start">PROTOCOL</text>
+  <line x1="286" y1="252" x2="286" y2="310" class="divider"/>
+  <rect x="314" y="254" width="84.67999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="356.34" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">repolish mcp</text>
+  <rect x="404.68" y="254" width="67.00999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="438.185" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">mcp-tools</text>
+  <rect x="477.69" y="254" width="31.669999999999998" height="22" rx="11.0" class="chip"/>
+  <text x="493.525" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">CLI</text>
+  <rect x="515.36" y="254" width="96.46" height="22" rx="11.0" class="chip"/>
+  <text x="563.59" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">stdio JSON-RPC</text>
+  <rect x="617.82" y="254" width="72.9" height="22" rx="11.0" class="chip"/>
+  <text x="654.2700000000001" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">20 runtime</text>
+  <rect x="696.72" y="254" width="72.9" height="22" rx="11.0" class="chip"/>
+  <text x="733.1700000000001" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">23 control</text>
+  <rect x="775.62" y="254" width="49.339999999999996" height="22" rx="11.0" class="chip"/>
+  <text x="800.29" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">skills</text>
+  <rect x="830.96" y="254" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="861.52" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">playbook</text>
+  <rect x="898.08" y="254" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="928.64" y="268.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">ontology</text>
+  <rect x="120" y="340" width="1400" height="90" rx="16" class="k"/>
+  <text x="146" y="388" class="num" text-anchor="start">L5</text>
+  <text x="148" y="410" class="zone-label" text-anchor="start">ORCHESTRATION</text>
+  <line x1="286" y1="356" x2="286" y2="414" class="divider"/>
+  <rect x="314" y="358" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="344.56" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">sessions</text>
+  <rect x="381.12" y="358" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="411.68" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">workflow</text>
+  <rect x="448.24" y="358" width="49.339999999999996" height="22" rx="11.0" class="chip"/>
+  <text x="472.91" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">phases</text>
+  <rect x="503.58" y="358" width="43.45" height="22" rx="11.0" class="chip"/>
+  <text x="525.305" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">gates</text>
+  <rect x="553.03" y="358" width="49.339999999999996" height="22" rx="11.0" class="chip"/>
+  <text x="577.6999999999999" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">resume</text>
+  <rect x="608.37" y="358" width="55.23" height="22" rx="11.0" class="chip"/>
+  <text x="635.985" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">workers</text>
+  <rect x="669.6" y="358" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="700.16" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">learning</text>
+  <rect x="736.72" y="358" width="55.23" height="22" rx="11.0" class="chip"/>
+  <text x="764.335" y="372.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">routing</text>
+  <rect x="120" y="444" width="1400" height="90" rx="16" class="k"/>
+  <text x="146" y="492" class="num" text-anchor="start">L4</text>
+  <text x="148" y="514" class="zone-label" text-anchor="start">KERNELS</text>
+  <line x1="286" y1="460" x2="286" y2="518" class="divider"/>
+  <rect x="314" y="462" width="43.45" height="22" rx="11.0" class="chip"/>
+  <text x="335.725" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">audit</text>
+  <rect x="363.45" y="462" width="43.45" height="22" rx="11.0" class="chip"/>
+  <text x="385.175" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">graph</text>
+  <rect x="412.9" y="462" width="55.23" height="22" rx="11.0" class="chip"/>
+  <text x="440.515" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">diagram</text>
+  <rect x="474.13" y="462" width="67.00999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="507.635" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">integrity</text>
+  <rect x="547.14" y="462" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="577.6999999999999" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">security</text>
+  <rect x="614.26" y="462" width="49.339999999999996" height="22" rx="11.0" class="chip"/>
+  <text x="638.93" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">verify</text>
+  <rect x="669.6" y="462" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="700.16" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">refactor</text>
+  <rect x="736.72" y="462" width="55.23" height="22" rx="11.0" class="chip"/>
+  <text x="764.335" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">scoring</text>
+  <rect x="797.95" y="462" width="37.56" height="22" rx="11.0" class="chip"/>
+  <text x="816.73" y="476.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">perf</text>
+  <rect x="120" y="548" width="1400" height="90" rx="16" class="k"/>
+  <text x="146" y="596" class="num" text-anchor="start">L3</text>
+  <text x="148" y="618" class="zone-label" text-anchor="start">RUNTIME</text>
+  <line x1="286" y1="564" x2="286" y2="622" class="divider"/>
+  <rect x="314" y="566" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="344.56" y="580.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">20 tools</text>
+  <rect x="381.12" y="566" width="78.78999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="420.515" y="580.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">path checks</text>
+  <rect x="465.90999999999997" y="566" width="78.78999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="505.30499999999995" y="580.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">root access</text>
+  <rect x="550.6999999999999" y="566" width="67.00999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="584.2049999999999" y="580.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">redaction</text>
+  <rect x="623.7099999999999" y="566" width="72.9" height="22" rx="11.0" class="chip"/>
+  <text x="660.16" y="580.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">live state</text>
+  <rect x="702.6099999999999" y="566" width="72.9" height="22" rx="11.0" class="chip"/>
+  <text x="739.06" y="580.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">output cap</text>
+  <rect x="120" y="652" width="1400" height="90" rx="16" class="k"/>
+  <text x="146" y="700" class="num" text-anchor="start">L2</text>
+  <text x="148" y="722" class="zone-label" text-anchor="start">WORKSPACE</text>
+  <line x1="286" y1="668" x2="286" y2="726" class="divider"/>
+  <rect x="314" y="670" width="55.23" height="22" rx="11.0" class="chip"/>
+  <text x="341.615" y="684.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">derived</text>
+  <rect x="375.23" y="670" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="405.79" y="684.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">in-place</text>
+  <rect x="442.35" y="670" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="472.91" y="684.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">baseline</text>
+  <rect x="509.47" y="670" width="43.45" height="22" rx="11.0" class="chip"/>
+  <text x="531.195" y="684.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">diffs</text>
+  <rect x="558.9200000000001" y="670" width="72.9" height="22" rx="11.0" class="chip"/>
+  <text x="595.3700000000001" y="684.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">quarantine</text>
+  <rect x="637.82" y="670" width="43.45" height="22" rx="11.0" class="chip"/>
+  <text x="659.5450000000001" y="684.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">blobs</text>
+  <rect x="687.2700000000001" y="670" width="84.67999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="729.6100000000001" y="684.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">git worktree</text>
+  <rect x="120" y="756" width="1400" height="90" rx="16" class="k"/>
+  <text x="146" y="804" class="num" text-anchor="start">L1</text>
+  <text x="148" y="826" class="zone-label" text-anchor="start">PERSISTENCE</text>
+  <line x1="286" y1="772" x2="286" y2="830" class="divider"/>
+  <rect x="314" y="774" width="78.78999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="353.395" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">repolish.db</text>
+  <rect x="398.78999999999996" y="774" width="67.00999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="432.29499999999996" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">20 tables</text>
+  <rect x="471.79999999999995" y="774" width="67.00999999999999" height="22" rx="11.0" class="chip"/>
+  <text x="505.30499999999995" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">artifacts</text>
+  <rect x="544.81" y="774" width="72.9" height="22" rx="11.0" class="chip"/>
+  <text x="581.26" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">workspaces</text>
+  <rect x="623.7099999999999" y="774" width="61.12" height="22" rx="11.0" class="chip"/>
+  <text x="654.2699999999999" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">releases</text>
+  <rect x="690.8299999999999" y="774" width="55.23" height="22" rx="11.0" class="chip"/>
+  <text x="718.4449999999999" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">plugins</text>
+  <rect x="752.06" y="774" width="72.9" height="22" rx="11.0" class="chip"/>
+  <text x="788.51" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">toolchains</text>
+  <rect x="830.9599999999999" y="774" width="43.45" height="22" rx="11.0" class="chip"/>
+  <text x="852.685" y="788.6" class="chip-text" text-anchor="middle" style="font-size:9.5px">cache</text>
+  <path d="M 54 150 L 54 860" class="edge-gold" marker-end="url(#layers-arrow-gold)"/>
+  <path d="M 84 860 L 84 150" class="edge" marker-end="url(#layers-arrow)"/>
+  <text x="42" y="520" class="elabel" text-anchor="middle" transform="rotate(90 42 520)">requests</text>
+  <text x="72" y="520" class="elabel" text-anchor="middle" transform="rotate(-90 72 520)">evidence</text>
+</svg>
